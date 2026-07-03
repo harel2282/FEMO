@@ -110,6 +110,9 @@
       transition: max-height .35s cubic-bezier(.2,.7,.2,1), opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s;
     }
 
+    .lang-btn { color: rgba(10,37,64,.5); background: transparent; border: 0; cursor: pointer; }
+    .lang-btn.active { background: #0A2540; color: #fff; }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
@@ -134,12 +137,16 @@
 
         <!-- Desktop links -->
         <div class="hidden md:flex items-center gap-9 text-[15px] font-medium text-navy/70">
-          <a href="#about" class="navlink hover:text-navy transition">About Us</a>
-          <a href="#advantage" class="navlink hover:text-navy transition">Our Advantage</a>
-          <a href="#services" class="navlink hover:text-navy transition">Services</a>
+          <a href="#about" class="navlink hover:text-navy transition" data-i18n="nav.about">About Us</a>
+          <a href="#advantage" class="navlink hover:text-navy transition" data-i18n="nav.advantage">Our Advantage</a>
+          <a href="#services" class="navlink hover:text-navy transition" data-i18n="nav.services">Services</a>
+          <div class="langtoggle inline-flex items-center rounded-full border border-navy/15 p-0.5">
+            <button data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition">EN</button>
+            <button data-lang="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition">ES</button>
+          </div>
           <a href="#apply"
              class="inline-flex items-center gap-2 rounded-full bg-accent hover:bg-accent-700 text-white font-semibold px-5 py-2.5 shadow-glow hover:shadow-none transition-all duration-200 hover:-translate-y-0.5">
-            Apply Now
+            <span data-i18n="nav.apply">Apply Now</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -157,10 +164,20 @@
     <!-- Mobile menu -->
     <div id="mobileMenu" class="md:hidden bg-white/95 backdrop-blur border-b border-navy/10 shadow-soft">
       <div class="px-5 py-4 flex flex-col gap-1 text-[15px] font-medium">
-        <a href="#about"     class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition">About Us</a>
-        <a href="#advantage" class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition">Our Advantage</a>
-        <a href="#services"  class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition">Services</a>
-        <a href="#apply"     class="mob-link mt-1 text-center rounded-full bg-accent hover:bg-accent-700 text-white font-semibold px-5 py-3 transition">Apply Now</a>
+        <a href="#about"     class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition" data-i18n="nav.about">About Us</a>
+        <a href="#advantage" class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition" data-i18n="nav.advantage">Our Advantage</a>
+        <a href="#services"  class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition" data-i18n="nav.services">Services</a>
+        <a href="#apply"     class="mob-link mt-1 text-center rounded-full bg-accent hover:bg-accent-700 text-white font-semibold px-5 py-3 transition" data-i18n="nav.apply">Apply Now</a>
+        <div class="mt-3 pt-3 border-t border-navy/10 flex items-center justify-between">
+          <span class="flex items-center gap-2 text-sm text-navy/60 font-medium">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+            <span data-i18n="lang.label">Language</span>
+          </span>
+          <div class="langtoggle inline-flex items-center rounded-full border border-navy/15 p-0.5">
+            <button data-lang="en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition">EN</button>
+            <button data-lang="es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition">ES</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -176,15 +193,15 @@
       <!-- Copy -->
       <div class="reveal">
         <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white/70 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand">
-          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Elite creator management
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> <span data-i18n="hero.eyebrow">Elite creator management</span>
         </span>
 
-        <h1 class="mt-6 text-[2.6rem] leading-[1.05] sm:text-6xl sm:leading-[1.03] font-extrabold tracking-tight text-navy">
+        <h1 class="mt-6 text-[2.6rem] leading-[1.05] sm:text-6xl sm:leading-[1.03] font-extrabold tracking-tight text-navy" data-i18n="hero.h1">
           Scale Your Influence.<br>
           <span class="text-brand">Keep Your Privacy.</span>
         </h1>
 
-        <p class="mt-6 text-lg text-navy/70 max-w-xl leading-relaxed">
+        <p class="mt-6 text-lg text-navy/70 max-w-xl leading-relaxed" data-i18n="hero.sub">
           You don't need a big following to start. We work with creators at every stage — no matter your audience size — and grow your monetization through
           <span class="font-semibold text-navy">data-driven marketing</span>,
           <span class="font-semibold text-navy">precision geo-targeting</span>, and
@@ -195,21 +212,21 @@
         <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
           <a href="#apply"
              class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-700 text-white text-base font-semibold px-7 py-4 shadow-glow hover:shadow-none transition-all duration-200 hover:-translate-y-0.5">
-            Apply for Management
+            <span data-i18n="btn.apply">Apply for Management</span>
             <svg class="w-5 h-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="#advantage"
              class="inline-flex items-center justify-center gap-2 rounded-full border border-navy/15 bg-white hover:border-brand text-navy text-base font-semibold px-7 py-4 transition-all duration-200 hover:-translate-y-0.5">
-            See the FEMO advantage
+            <span data-i18n="hero.cta2">See the FEMO advantage</span>
           </a>
         </div>
 
         <!-- Trust strip -->
         <div class="mt-11 grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-4 max-w-xl">
-          <div><div class="text-2xl font-extrabold text-navy">$15K+</div><div class="text-xs text-navy/55 mt-0.5">Avg. monthly revenue</div></div>
-          <div><div class="text-2xl font-extrabold text-navy">24/7</div><div class="text-xs text-navy/55 mt-0.5">Account management</div></div>
-          <div><div class="text-2xl font-extrabold text-navy">100%</div><div class="text-xs text-navy/55 mt-0.5">Confidential</div></div>
-          <div><div class="text-2xl font-extrabold text-navy">Geo</div><div class="text-xs text-navy/55 mt-0.5">Home-country blocking</div></div>
+          <div><div class="text-2xl font-extrabold text-navy">$15K+</div><div class="text-xs text-navy/55 mt-0.5" data-i18n="hero.stat1">Avg. monthly revenue</div></div>
+          <div><div class="text-2xl font-extrabold text-navy">24/7</div><div class="text-xs text-navy/55 mt-0.5" data-i18n="hero.stat2">Account management</div></div>
+          <div><div class="text-2xl font-extrabold text-navy">100%</div><div class="text-xs text-navy/55 mt-0.5" data-i18n="hero.stat3">Confidential</div></div>
+          <div><div class="text-2xl font-extrabold text-navy">Geo</div><div class="text-xs text-navy/55 mt-0.5" data-i18n="hero.stat4">Home-country blocking</div></div>
         </div>
       </div>
 
@@ -235,13 +252,13 @@
           <div class="absolute -left-6 top-8 rounded-2xl bg-white shadow-card border border-navy/5 px-4 py-3">
             <div class="flex items-center gap-2 text-xs font-semibold text-navy/60">
               <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-              Conversion rate
+              <span data-i18n="hero.conv">Conversion rate</span>
             </div>
             <div class="text-xl font-extrabold text-navy mt-0.5">+312%</div>
           </div>
           <div class="absolute -right-4 bottom-10 rounded-2xl bg-navy text-white shadow-soft px-4 py-3">
-            <div class="text-xs font-semibold text-white/60">Market saturation</div>
-            <div class="text-xl font-extrabold mt-0.5">Low <span class="text-accent">●</span></div>
+            <div class="text-xs font-semibold text-white/60" data-i18n="hero.sat">Market saturation</div>
+            <div class="text-xl font-extrabold mt-0.5" data-i18n="hero.low">Low <span class="text-accent">●</span></div>
           </div>
         </div>
       </div>
@@ -260,15 +277,15 @@
       <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <div class="reveal">
           <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand-400">
-            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> The unfair advantage
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> <span data-i18n="adv.eyebrow">The unfair advantage</span>
           </span>
-          <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]" data-i18n="adv.h2">
             High-tier markets.<br><span class="text-brand-400">Zero competition.</span>
           </h2>
           <div class="mt-6 space-y-4 text-white/70 text-lg leading-relaxed max-w-xl">
-            <p>Most agencies drop you into the same saturated markets everyone else is fighting for — then blame the algorithm when the numbers stall. We don't.</p>
-            <p>FEMO targets specific <span class="text-white font-semibold">high-purchasing-power economies</span>: premium markets with strong disposable income and low creator saturation. Less competition means higher conversion, stronger pay-per-view performance, and more revenue per fan.</p>
-            <p class="text-white font-medium">You stop fighting the global feed — and start owning a market built to spend.</p>
+            <p data-i18n="adv.p1">Most agencies drop you into the same saturated markets everyone else is fighting for — then blame the algorithm when the numbers stall. We don't.</p>
+            <p data-i18n="adv.p2">FEMO targets specific <span class="text-white font-semibold">high-purchasing-power economies</span>: premium markets with strong disposable income and low creator saturation. Less competition means higher conversion, stronger pay-per-view performance, and more revenue per fan.</p>
+            <p class="text-white font-medium" data-i18n="adv.p3">You stop fighting the global feed — and start owning a market built to spend.</p>
           </div>
         </div>
 
@@ -276,29 +293,29 @@
         <div class="reveal grid sm:grid-cols-2 gap-5">
           <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
             <div class="flex items-center justify-between mb-4">
-              <span class="text-sm font-semibold text-white/60">The global feed</span>
-              <span class="text-xs rounded-full bg-white/10 px-2.5 py-1 text-white/60">Saturated</span>
+              <span class="text-sm font-semibold text-white/60" data-i18n="adv.c1.label">The global feed</span>
+              <span class="text-xs rounded-full bg-white/10 px-2.5 py-1 text-white/60" data-i18n="adv.c1.tag">Saturated</span>
             </div>
             <div class="dotfield mb-5">
               <!-- 40 dots, mostly muted = crowded -->
               <script>for(let i=0;i<40;i++)document.write('<span style="background:rgba(255,255,255,.35)"></span>');</script>
             </div>
-            <div class="text-3xl font-extrabold text-white/70">Low <span class="text-lg font-semibold">$ / fan</span></div>
-            <p class="text-xs text-white/40 mt-1">Everyone competing for the same audience.</p>
+            <div class="text-3xl font-extrabold text-white/70" data-i18n="adv.c1.val">Low <span class="text-lg font-semibold">$ / fan</span></div>
+            <p class="text-xs text-white/40 mt-1" data-i18n="adv.c1.desc">Everyone competing for the same audience.</p>
           </div>
 
           <div class="rounded-3xl border border-accent/30 bg-gradient-to-br from-brand-700/40 to-navy p-6 relative">
-            <div class="absolute -top-3 left-6 rounded-full bg-accent text-white text-[11px] font-bold px-3 py-1 shadow-glow">FEMO market</div>
+            <div class="absolute -top-3 left-6 rounded-full bg-accent text-white text-[11px] font-bold px-3 py-1 shadow-glow" data-i18n="adv.c2.badge">FEMO market</div>
             <div class="flex items-center justify-between mb-4 mt-2">
-              <span class="text-sm font-semibold text-white">Targeted market</span>
-              <span class="text-xs rounded-full bg-accent/20 text-accent px-2.5 py-1">Open</span>
+              <span class="text-sm font-semibold text-white" data-i18n="adv.c2.label">Targeted market</span>
+              <span class="text-xs rounded-full bg-accent/20 text-accent px-2.5 py-1" data-i18n="adv.c2.tag">Open</span>
             </div>
             <div class="dotfield mb-5">
               <!-- few bright accent dots = uncrowded, high value -->
               <script>for(let i=0;i<40;i++){var hot=[3,11,19,27,33].includes(i);document.write('<span style="background:'+(hot?'#FF6B1A':'rgba(255,255,255,.10)')+'"></span>');}</script>
             </div>
-            <div class="text-3xl font-extrabold text-white">High <span class="text-lg font-semibold text-accent">$ / fan</span></div>
-            <p class="text-xs text-white/50 mt-1">Fewer creators, higher spend, more room to grow.</p>
+            <div class="text-3xl font-extrabold text-white" data-i18n="adv.c2.val">High <span class="text-lg font-semibold text-accent">$ / fan</span></div>
+            <p class="text-xs text-white/50 mt-1" data-i18n="adv.c2.desc">Fewer creators, higher spend, more room to grow.</p>
           </div>
         </div>
       </div>
@@ -309,11 +326,11 @@
   <section id="services" class="py-24 sm:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
       <div class="reveal max-w-2xl">
-        <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-100 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand">
+        <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-100 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand" data-i18n="svc.eyebrow">
           What we handle
         </span>
-        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-navy leading-[1.08]">Everything but the camera.</h2>
-        <p class="mt-4 text-lg text-navy/60">You create the content. We build the machine around it — traffic, sales, protection, and growth.</p>
+        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-navy leading-[1.08]" data-i18n="svc.h2">Everything but the camera.</h2>
+        <p class="mt-4 text-lg text-navy/60" data-i18n="svc.sub">You create the content. We build the machine around it — traffic, sales, protection, and growth.</p>
       </div>
 
       <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -323,8 +340,8 @@
           <div class="grid place-items-center h-13 w-13 rounded-2xl bg-brand-100 text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 p-3">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12.5l1.8 1.8 3.5-3.6"/></svg>
           </div>
-          <h3 class="mt-5 text-lg font-bold text-navy">100% Privacy & Geo-Blocking</h3>
-          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed">Your home country is fully geo-blocked. Friends, family, and coworkers will never stumble across your content. Your real identity stays yours.</p>
+          <h3 class="mt-5 text-lg font-bold text-navy" data-i18n="svc1.title">100% Privacy & Geo-Blocking</h3>
+          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="svc1.desc">Your home country is fully geo-blocked. Friends, family, and coworkers will never stumble across your content. Your real identity stays yours.</p>
         </div>
 
         <!-- Card 2 -->
@@ -332,8 +349,8 @@
           <div class="grid place-items-center h-13 w-13 rounded-2xl bg-brand-100 text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 p-3">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><path d="M17 6h4v4"/><path d="M3 21h18"/></svg>
           </div>
-          <h3 class="mt-5 text-lg font-bold text-navy">Viral Traffic Generation</h3>
-          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed">We run your TikTok and Instagram as growth engines — aggressive, targeted, and tuned to send the right audience straight to your page.</p>
+          <h3 class="mt-5 text-lg font-bold text-navy" data-i18n="svc2.title">Viral Traffic Generation</h3>
+          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="svc2.desc">We run your TikTok and Instagram as growth engines — aggressive, targeted, and tuned to send the right audience straight to your page.</p>
         </div>
 
         <!-- Card 3 -->
@@ -341,8 +358,8 @@
           <div class="grid place-items-center h-13 w-13 rounded-2xl bg-brand-100 text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 p-3">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-4 3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4z"/><path d="M9 10h6M9 13h4"/></svg>
           </div>
-          <h3 class="mt-5 text-lg font-bold text-navy">24/7 Account Management</h3>
-          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed">A trained team manages your inbox, fan relationships, and pay-per-view sales around the clock. You create — we handle the rest.</p>
+          <h3 class="mt-5 text-lg font-bold text-navy" data-i18n="svc3.title">24/7 Account Management</h3>
+          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="svc3.desc">A trained team manages your inbox, fan relationships, and pay-per-view sales around the clock. You create — we handle the rest.</p>
         </div>
 
         <!-- Card 4 -->
@@ -350,11 +367,119 @@
           <div class="grid place-items-center h-13 w-13 rounded-2xl bg-brand-100 text-brand group-hover:bg-brand group-hover:text-white transition-colors duration-300 p-3">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
           </div>
-          <h3 class="mt-5 text-lg font-bold text-navy">Proven Scaling Strategies</h3>
-          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed">A track record of scaling creators past $15,000+ MRR in a matter of weeks — with systems built to keep compounding long after.</p>
+          <h3 class="mt-5 text-lg font-bold text-navy" data-i18n="svc4.title">Proven Scaling Strategies</h3>
+          <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="svc4.desc">A track record of scaling creators past $15,000+ MRR in a matter of weeks — with systems built to keep compounding long after.</p>
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section id="process" class="py-24 sm:py-28 bg-mist relative overflow-hidden">
+    <div class="absolute top-0 right-0 h-72 w-72 rounded-full bg-brand-100 blur-3xl opacity-60 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="reveal max-w-2xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> <span data-i18n="hiw.eyebrow">How it works</span>
+        </span>
+        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-navy leading-[1.08]" data-i18n="hiw.h2">From raw footage to real income.</h2>
+        <p class="mt-4 text-lg text-navy/60" data-i18n="hiw.sub">A simple, repeatable system. You create; we handle every other moving part — from setup to sale.</p>
+      </div>
+
+      <!-- desktop: horizontal process bar -->
+      <div class="reveal hidden lg:block relative mt-16">
+        <div class="absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-brand via-brand-400 to-accent"></div>
+        <div class="grid grid-cols-4 gap-6 relative">
+          <div class="flex flex-col items-center text-center">
+            <div class="relative z-10 h-16 w-16 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-2xl font-extrabold shadow-glow">1</div>
+            <h3 class="mt-6 text-lg font-bold text-navy" data-i18n="hiw.s1.title">We build your persona</h3>
+            <p class="mt-2 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s1.desc">We set up dedicated Instagram, TikTok and more under a stage name — never your real one — built around a persona that lands in our target market: a high-spending economy with almost no competition.</p>
+          </div>
+          <div class="flex flex-col items-center text-center">
+            <div class="relative z-10 h-16 w-16 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-2xl font-extrabold shadow-glow">2</div>
+            <h3 class="mt-6 text-lg font-bold text-navy" data-i18n="hiw.s2.title">You send us raw footage</h3>
+            <p class="mt-2 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s2.desc">You film on your phone and send us the raw clips — you don't even need to talk to the camera. Two kinds: everyday content to go viral, and premium content to sell.</p>
+            <div class="mt-3 flex flex-wrap justify-center gap-2">
+              <span class="text-xs font-semibold rounded-full bg-brand-100 text-brand px-2.5 py-1" data-i18n="hiw.s2.tag1">Viral clips</span>
+              <span class="text-xs font-semibold rounded-full bg-accent/10 text-accent-700 px-2.5 py-1" data-i18n="hiw.s2.tag2">Content to sell</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-center text-center">
+            <div class="relative z-10 h-16 w-16 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-2xl font-extrabold shadow-glow">3</div>
+            <h3 class="mt-6 text-lg font-bold text-navy" data-i18n="hiw.s3.title">We make it go viral</h3>
+            <p class="mt-2 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s3.desc">Our editors turn your raw footage into scroll-stopping, algorithm-friendly videos that push aggressive, targeted traffic straight to your page.</p>
+          </div>
+          <div class="flex flex-col items-center text-center">
+            <div class="relative z-10 h-16 w-16 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-2xl font-extrabold shadow-glow">4</div>
+            <h3 class="mt-6 text-lg font-bold text-navy" data-i18n="hiw.s4.title">We funnel &amp; monetize — 24/7</h3>
+            <p class="mt-2 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s4.desc">Every post funnels viewers to your payment platform, where our trained team handles DMs, fan relationships and pay-per-view sales around the clock.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- mobile: vertical timeline -->
+      <div class="reveal lg:hidden relative mt-12">
+        <div class="absolute top-6 bottom-6 left-6 w-0.5 -translate-x-1/2 bg-gradient-to-b from-brand via-brand-400 to-accent"></div>
+        <div class="space-y-8">
+          <div class="relative flex items-start gap-5">
+            <div class="relative z-10 shrink-0 h-12 w-12 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-lg font-extrabold shadow-glow">1</div>
+            <div class="pt-1.5">
+              <h3 class="text-lg font-bold text-navy" data-i18n="hiw.s1.title">We build your persona</h3>
+              <p class="mt-1.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s1.desc">We set up dedicated Instagram, TikTok and more under a stage name — never your real one — built around a persona that lands in our target market: a high-spending economy with almost no competition.</p>
+            </div>
+          </div>
+          <div class="relative flex items-start gap-5">
+            <div class="relative z-10 shrink-0 h-12 w-12 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-lg font-extrabold shadow-glow">2</div>
+            <div class="pt-1.5">
+              <h3 class="text-lg font-bold text-navy" data-i18n="hiw.s2.title">You send us raw footage</h3>
+              <p class="mt-1.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s2.desc">You film on your phone and send us the raw clips — you don't even need to talk to the camera. Two kinds: everyday content to go viral, and premium content to sell.</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="text-xs font-semibold rounded-full bg-brand-100 text-brand px-2.5 py-1" data-i18n="hiw.s2.tag1">Viral clips</span>
+                <span class="text-xs font-semibold rounded-full bg-accent/10 text-accent-700 px-2.5 py-1" data-i18n="hiw.s2.tag2">Content to sell</span>
+              </div>
+            </div>
+          </div>
+          <div class="relative flex items-start gap-5">
+            <div class="relative z-10 shrink-0 h-12 w-12 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-lg font-extrabold shadow-glow">3</div>
+            <div class="pt-1.5">
+              <h3 class="text-lg font-bold text-navy" data-i18n="hiw.s3.title">We make it go viral</h3>
+              <p class="mt-1.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s3.desc">Our editors turn your raw footage into scroll-stopping, algorithm-friendly videos that push aggressive, targeted traffic straight to your page.</p>
+            </div>
+          </div>
+          <div class="relative flex items-start gap-5">
+            <div class="relative z-10 shrink-0 h-12 w-12 rounded-full bg-gradient-to-br from-brand to-brand-700 ring-4 ring-mist flex items-center justify-center text-white text-lg font-extrabold shadow-glow">4</div>
+            <div class="pt-1.5">
+              <h3 class="text-lg font-bold text-navy" data-i18n="hiw.s4.title">We funnel &amp; monetize — 24/7</h3>
+              <p class="mt-1.5 text-[15px] text-navy/60 leading-relaxed" data-i18n="hiw.s4.desc">Every post funnels viewers to your payment platform, where our trained team handles DMs, fan relationships and pay-per-view sales around the clock.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-8 rounded-[2rem] bg-gradient-to-br from-navy-900 via-navy to-brand-700 text-white p-8 sm:p-10 relative overflow-hidden">
+        <div class="absolute inset-0 grid-texture opacity-20 pointer-events-none"></div>
+        <div class="absolute -bottom-16 -right-10 h-56 w-56 rounded-full bg-accent/15 blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+          <div class="max-w-2xl">
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight" data-i18n="hiw.ops.title">And we run the entire operation around you.</h3>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm text-white/85"><svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hiw.ops.1">Home-country geo-blocking</span></span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm text-white/85"><svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hiw.ops.2">Growth strategy</span></span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm text-white/85"><svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hiw.ops.3">Analytics & optimization</span></span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm text-white/85"><svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hiw.ops.4">Scaling to $15K+/mo</span></span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5 text-sm text-white/85"><svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="hiw.ops.5">Full privacy & protection</span></span>
+            </div>
+            <p class="mt-5 text-white/70 text-lg" data-i18n="hiw.ops.tagline">You just create. We handle the business.</p>
+          </div>
+          <a href="#apply" class="group shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-700 text-white text-base font-semibold px-7 py-4 shadow-glow hover:shadow-none transition-all duration-200 hover:-translate-y-0.5">
+            <span data-i18n="btn.apply">Apply for Management</span>
+            <svg class="w-5 h-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -368,12 +493,12 @@
       <!-- header -->
       <div class="reveal max-w-3xl mx-auto text-center">
         <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-accent">
-          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> The opportunity
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> <span data-i18n="inc.eyebrow">The opportunity</span>
         </span>
-        <h2 class="mt-6 text-4xl sm:text-5xl md:text-[3.3rem] font-extrabold tracking-tight leading-[1.05]">
+        <h2 class="mt-6 text-4xl sm:text-5xl md:text-[3.3rem] font-extrabold tracking-tight leading-[1.05]" data-i18n="inc.h2">
           A few weeks from now, your income could look <span class="text-accent">completely different.</span>
         </h2>
-        <p class="mt-6 text-lg sm:text-xl text-white/75 leading-relaxed">
+        <p class="mt-6 text-lg sm:text-xl text-white/75 leading-relaxed" data-i18n="inc.p">
           Most opportunities take years to pay off. This isn't one of them. With the right market, aggressive traffic, and a team monetizing your page around the clock, creators on FEMO can go from just starting out to <span class="text-white font-semibold">serious, life-changing income in a matter of weeks</span> — not months, not years. The ceiling is high, the ramp is fast, and the only real question is how soon you start.
         </p>
       </div>
@@ -382,37 +507,37 @@
       <div class="reveal mt-14 grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
         <div class="rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur p-7 text-center hover:bg-white/[0.09] transition-colors">
           <div class="text-5xl font-extrabold text-accent tracking-tight">$15K+</div>
-          <div class="text-sm text-white/60 mt-2">Within reach on FEMO — and top earners make far more</div>
+          <div class="text-sm text-white/60 mt-2" data-i18n="inc.stat1.sub">Within reach on FEMO — and top earners make far more</div>
         </div>
         <div class="rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur p-7 text-center hover:bg-white/[0.09] transition-colors">
-          <div class="text-5xl font-extrabold text-white tracking-tight">2&ndash;4<span class="text-2xl font-bold ml-1">wks</span></div>
-          <div class="text-sm text-white/60 mt-2">To build real, visible momentum</div>
+          <div class="text-5xl font-extrabold text-white tracking-tight" data-i18n="inc.stat2.num">2&ndash;4<span class="text-2xl font-bold ml-1">wks</span></div>
+          <div class="text-sm text-white/60 mt-2" data-i18n="inc.stat2.sub">To build real, visible momentum</div>
         </div>
       </div>
 
       <!-- speed timeline -->
       <div class="reveal mt-16">
-        <h3 class="text-center text-sm font-semibold uppercase tracking-[0.16em] text-white/50">How fast it moves</h3>
+        <h3 class="text-center text-sm font-semibold uppercase tracking-[0.16em] text-white/50" data-i18n="inc.tl.title">How fast it moves</h3>
         <div class="mt-8 grid sm:grid-cols-2 md:grid-cols-4 gap-5">
           <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6">
-            <div class="text-accent text-xs font-bold uppercase tracking-wider">Week 1</div>
-            <div class="mt-2 text-lg font-bold text-white">Launch</div>
-            <p class="mt-1.5 text-sm text-white/60">Your profile, target market, and traffic engine go live.</p>
+            <div class="text-accent text-xs font-bold uppercase tracking-wider" data-i18n="inc.t1.label">Week 1</div>
+            <div class="mt-2 text-lg font-bold text-white" data-i18n="inc.t1.title">Launch</div>
+            <p class="mt-1.5 text-sm text-white/60" data-i18n="inc.t1.desc">Your profile, target market, and traffic engine go live.</p>
           </div>
           <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6">
-            <div class="text-accent text-xs font-bold uppercase tracking-wider">Weeks 2&ndash;3</div>
-            <div class="mt-2 text-lg font-bold text-white">Momentum</div>
-            <p class="mt-1.5 text-sm text-white/60">Targeted traffic ramps hard and the first sales roll in.</p>
+            <div class="text-accent text-xs font-bold uppercase tracking-wider" data-i18n="inc.t2.label">Weeks 2&ndash;3</div>
+            <div class="mt-2 text-lg font-bold text-white" data-i18n="inc.t2.title">Momentum</div>
+            <p class="mt-1.5 text-sm text-white/60" data-i18n="inc.t2.desc">Targeted traffic ramps hard and the first sales roll in.</p>
           </div>
           <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6">
-            <div class="text-accent text-xs font-bold uppercase tracking-wider">Week 4+</div>
-            <div class="mt-2 text-lg font-bold text-white">Scale</div>
-            <p class="mt-1.5 text-sm text-white/60">Revenue compounds as we optimize every part of the funnel.</p>
+            <div class="text-accent text-xs font-bold uppercase tracking-wider" data-i18n="inc.t3.label">Week 4+</div>
+            <div class="mt-2 text-lg font-bold text-white" data-i18n="inc.t3.title">Scale</div>
+            <p class="mt-1.5 text-sm text-white/60" data-i18n="inc.t3.desc">Revenue compounds as we optimize every part of the funnel.</p>
           </div>
           <div class="rounded-2xl bg-gradient-to-br from-accent/20 to-white/[0.04] border border-accent/30 p-6">
-            <div class="text-accent text-xs font-bold uppercase tracking-wider">Month 2+</div>
-            <div class="mt-2 text-lg font-bold text-white">Life-changing</div>
-            <p class="mt-1.5 text-sm text-white/60">Consistent, growing monthly income that rewrites your options.</p>
+            <div class="text-accent text-xs font-bold uppercase tracking-wider" data-i18n="inc.t4.label">Month 2+</div>
+            <div class="mt-2 text-lg font-bold text-white" data-i18n="inc.t4.title">Life-changing</div>
+            <p class="mt-1.5 text-sm text-white/60" data-i18n="inc.t4.desc">Consistent, growing monthly income that rewrites your options.</p>
           </div>
         </div>
       </div>
@@ -421,11 +546,11 @@
       <div class="reveal mt-14 text-center">
         <a href="#apply"
            class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-700 text-white text-base font-semibold px-8 py-4 shadow-glow hover:shadow-none transition-all duration-200 hover:-translate-y-0.5">
-          Start now &mdash; apply for management
+          <span data-i18n="inc.cta">Start now &mdash; apply for management</span>
           <svg class="w-5 h-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <p class="mt-4 text-sm text-white/55">Every week you wait is income left on the table.</p>
-        <p class="mt-6 text-xs text-white/35 max-w-xl mx-auto">Earnings depend on your market, effort, and consistency — the figures above reflect what's achievable with FEMO, not a guarantee.</p>
+        <p class="mt-4 text-sm text-white/55" data-i18n="inc.urgency">Every week you wait is income left on the table.</p>
+        <p class="mt-6 text-xs text-white/35 max-w-xl mx-auto" data-i18n="inc.disclaimer">Earnings depend on your market, effort, and consistency — the figures above reflect what's achievable with FEMO, not a guarantee.</p>
       </div>
     </div>
   </section>
@@ -444,7 +569,7 @@
           <div class="relative">
             <!-- header -->
             <div class="flex items-center justify-between">
-              <span class="text-white/55 text-[11px] font-semibold uppercase tracking-[0.16em]">The partnership</span>
+              <span class="text-white/55 text-[11px] font-semibold uppercase tracking-[0.16em]" data-i18n="about.split.header">The partnership</span>
               <span class="inline-flex items-center rounded-full bg-accent text-white text-xs font-bold px-3 py-1 shadow-glow">50 / 50</span>
             </div>
 
@@ -455,8 +580,8 @@
                 <div class="grid place-items-center h-10 w-10 rounded-xl bg-emerald-400/20 text-emerald-400 mb-3">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                 </div>
-                <div class="text-white font-bold text-[15px]">You</div>
-                <p class="text-white/60 text-[13px] mt-1 leading-snug">Create beautiful content — that's your only job.</p>
+                <div class="text-white font-bold text-[15px]" data-i18n="about.you.title">You</div>
+                <p class="text-white/60 text-[13px] mt-1 leading-snug" data-i18n="about.you.desc">Create beautiful content — that's your only job.</p>
               </div>
 
               <!-- FEMO -->
@@ -466,18 +591,18 @@
                 </div>
                 <div class="text-white font-bold text-[15px]">FEMO</div>
                 <ul class="text-white/70 text-[12.5px] mt-2 space-y-1.5">
-                  <li class="flex items-center gap-1.5"><span class="text-accent font-bold">✓</span> Strategy &amp; scaling</li>
-                  <li class="flex items-center gap-1.5"><span class="text-accent font-bold">✓</span> Traffic generation</li>
-                  <li class="flex items-center gap-1.5"><span class="text-accent font-bold">✓</span> Chat &amp; PPV sales</li>
-                  <li class="flex items-center gap-1.5"><span class="text-accent font-bold">✓</span> Analytics &amp; privacy</li>
+                  <li class="flex items-center gap-1.5" data-i18n="about.li1"><span class="text-accent font-bold">✓</span> Strategy &amp; scaling</li>
+                  <li class="flex items-center gap-1.5" data-i18n="about.li2"><span class="text-accent font-bold">✓</span> Traffic generation</li>
+                  <li class="flex items-center gap-1.5" data-i18n="about.li3"><span class="text-accent font-bold">✓</span> Chat &amp; PPV sales</li>
+                  <li class="flex items-center gap-1.5" data-i18n="about.li4"><span class="text-accent font-bold">✓</span> Analytics &amp; privacy</li>
                 </ul>
               </div>
             </div>
 
             <!-- bottom strip -->
             <div class="mt-3.5 rounded-2xl bg-white/[0.06] border border-white/10 px-4 py-3 flex items-center justify-between">
-              <span class="text-white/70 text-[12.5px] font-medium">No hidden fees · No lock-in</span>
-              <span class="text-accent text-[12.5px] font-bold">You keep 50%</span>
+              <span class="text-white/70 text-[12.5px] font-medium" data-i18n="about.strip.left">No hidden fees · No lock-in</span>
+              <span class="text-accent text-[12.5px] font-bold" data-i18n="about.strip.right">You keep 50%</span>
             </div>
           </div>
         </div>
@@ -485,32 +610,32 @@
 
       <!-- Copy -->
       <div class="reveal order-1 lg:order-2">
-        <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand">
+        <span class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand" data-i18n="about.eyebrow">
           How we partner
         </span>
-        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-navy leading-[1.08]">A true 50/50 partnership.</h2>
-        <p class="mt-6 text-lg text-navy/70 leading-relaxed">
+        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight text-navy leading-[1.08]" data-i18n="about.h2">A true 50/50 partnership.</h2>
+        <p class="mt-6 text-lg text-navy/70 leading-relaxed" data-i18n="about.p1">
           We believe management should be transparent, not extractive. FEMO runs on a straightforward
           <span class="font-semibold text-navy">50/50 split</span> and carries all the heavy lifting —
           strategy, traffic, chat, sales, analytics, and protection — so you can focus entirely on creating
           beautiful content.
         </p>
-        <p class="mt-4 text-lg text-navy/70 leading-relaxed">
+        <p class="mt-4 text-lg text-navy/70 leading-relaxed" data-i18n="about.p2">
           No hidden fees. No lock-in games. No surprises. When you win, we win — and that's the only way we work.
         </p>
 
         <div class="mt-9 grid grid-cols-3 gap-4">
           <div class="rounded-2xl bg-white border border-navy/8 p-4 text-center shadow-card">
             <div class="text-2xl font-extrabold text-navy">50/50</div>
-            <div class="text-xs text-navy/55 mt-1">Fair split</div>
+            <div class="text-xs text-navy/55 mt-1" data-i18n="about.stat1">Fair split</div>
           </div>
           <div class="rounded-2xl bg-white border border-navy/8 p-4 text-center shadow-card">
             <div class="text-2xl font-extrabold text-navy">$15K+</div>
-            <div class="text-xs text-navy/55 mt-1">Target MRR</div>
+            <div class="text-xs text-navy/55 mt-1" data-i18n="about.stat2">Target MRR</div>
           </div>
           <div class="rounded-2xl bg-white border border-navy/8 p-4 text-center shadow-card">
             <div class="text-2xl font-extrabold text-navy">100%</div>
-            <div class="text-xs text-navy/55 mt-1">Confidential</div>
+            <div class="text-xs text-navy/55 mt-1" data-i18n="about.stat3">Confidential</div>
           </div>
         </div>
       </div>
@@ -527,17 +652,17 @@
       <!-- Left copy -->
       <div class="reveal">
         <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-brand-400">
-          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Applications open
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> <span data-i18n="apply.eyebrow">Applications open</span>
         </span>
-        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">
+        <h2 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]" data-i18n="apply.h2">
           Ready to scale?<br><span class="text-brand-400">Join the top 1%.</span>
         </h2>
-        <p class="mt-5 text-lg text-white/70 max-w-md leading-relaxed">
+        <p class="mt-5 text-lg text-white/70 max-w-md leading-relaxed" data-i18n="apply.sub">
           Tell us where to reach you. If it's a fit, we'll follow up privately within 48 hours — no pressure, no obligation.
         </p>
         <div class="mt-6 inline-flex items-center gap-2.5 rounded-full bg-white/5 border border-white/10 px-4 py-2.5 text-sm text-white/70">
           <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          All applications are 100% confidential.
+          <span data-i18n="apply.confidential">All applications are 100% confidential.</span>
         </div>
       </div>
 
@@ -547,23 +672,23 @@
           <!-- form -->
           <div id="applyForm" class="space-y-5">
             <div>
-              <label for="fName" class="block text-sm font-semibold text-navy mb-1.5">Full name</label>
-              <input id="fName" type="text" autocomplete="name" placeholder="Jane Doe"
+              <label for="fName" class="block text-sm font-semibold text-navy mb-1.5" data-i18n="form.name.label">Full name</label>
+              <input id="fName" type="text" autocomplete="name" placeholder="Jane Doe" data-i18n-ph="form.name.ph"
                 class="w-full rounded-xl border border-navy/15 bg-mist/50 px-4 py-3.5 text-navy placeholder-navy/35 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15 transition" />
             </div>
 
             <div>
-              <label for="fHandle" class="block text-sm font-semibold text-navy mb-1.5">Instagram username</label>
+              <label for="fHandle" class="block text-sm font-semibold text-navy mb-1.5" data-i18n="form.handle.label">Instagram username</label>
               <div class="relative">
                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-navy/40 font-medium">@</span>
-                <input id="fHandle" type="text" placeholder="yourusername"
+                <input id="fHandle" type="text" placeholder="yourusername" data-i18n-ph="form.handle.ph"
                   class="w-full rounded-xl border border-navy/15 bg-mist/50 pl-9 pr-4 py-3.5 text-navy placeholder-navy/35 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15 transition" />
               </div>
             </div>
 
             <div>
-              <label for="fEmail" class="block text-sm font-semibold text-navy mb-1.5">Email address</label>
-              <input id="fEmail" type="email" autocomplete="email" placeholder="you@email.com"
+              <label for="fEmail" class="block text-sm font-semibold text-navy mb-1.5" data-i18n="form.email.label">Email address</label>
+              <input id="fEmail" type="email" autocomplete="email" placeholder="you@email.com" data-i18n-ph="form.email.ph"
                 class="w-full rounded-xl border border-navy/15 bg-mist/50 px-4 py-3.5 text-navy placeholder-navy/35 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/15 transition" />
             </div>
 
@@ -577,7 +702,7 @@
               Apply for Management
               <svg class="w-5 h-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <p class="text-center text-xs text-navy/45">By applying you agree to be contacted about management. Confidential, always.</p>
+            <p class="text-center text-xs text-navy/45" data-i18n="form.finePrint">By applying you agree to be contacted about management. Confidential, always.</p>
           </div>
 
           <!-- success state -->
@@ -585,9 +710,9 @@
             <div class="mx-auto grid place-items-center h-16 w-16 rounded-full bg-brand-100 text-brand mb-5">
               <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
             </div>
-            <h3 class="text-2xl font-extrabold text-navy">Application received.</h3>
-            <p class="mt-2 text-navy/60">Thanks — we've got your details. If it's a fit, our team will reach out privately within 48 hours.</p>
-            <button id="resetForm" class="mt-6 text-sm font-semibold text-brand hover:text-brand-700 transition">Submit another application</button>
+            <h3 class="text-2xl font-extrabold text-navy" data-i18n="success.title">Application received.</h3>
+            <p class="mt-2 text-navy/60" data-i18n="success.desc">Thanks — we've got your details. If it's a fit, our team will reach out privately within 48 hours.</p>
+            <button id="resetForm" class="mt-6 text-sm font-semibold text-brand hover:text-brand-700 transition" data-i18n="success.again">Submit another application</button>
           </div>
         </div>
       </div>
@@ -605,22 +730,22 @@
             </span>
             <span class="text-lg font-extrabold tracking-tight text-white">FEMO <span class="text-brand-400">MEDIA</span></span>
           </a>
-          <p class="mt-3 text-sm text-white/50 max-w-xs">Elite creator management — data-driven growth, full privacy, and a partnership that's actually fair.</p>
+          <p class="mt-3 text-sm text-white/50 max-w-xs" data-i18n="footer.tagline">Elite creator management — data-driven growth, full privacy, and a partnership that's actually fair.</p>
         </div>
 
         <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
-          <a href="#about" class="hover:text-white transition">About Us</a>
-          <a href="#advantage" class="hover:text-white transition">Our Advantage</a>
-          <a href="#services" class="hover:text-white transition">Services</a>
-          <a href="#apply" class="hover:text-white transition">Apply Now</a>
+          <a href="#about" class="hover:text-white transition" data-i18n="nav.about">About Us</a>
+          <a href="#advantage" class="hover:text-white transition" data-i18n="nav.advantage">Our Advantage</a>
+          <a href="#services" class="hover:text-white transition" data-i18n="nav.services">Services</a>
+          <a href="#apply" class="hover:text-white transition" data-i18n="nav.apply">Apply Now</a>
         </nav>
       </div>
 
       <div class="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
-        <p>© 2026 FEMO MEDIA. All rights reserved.</p>
+        <p data-i18n="footer.copyright">© 2026 FEMO MEDIA. All rights reserved.</p>
         <p class="flex items-center gap-2">
           <svg class="w-3.5 h-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          100% confidential
+          <span data-i18n="footer.confidential">100% confidential</span>
         </p>
       </div>
     </div>
@@ -656,7 +781,6 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
     // --- Application form → live submission via FormSubmit (forwards to your inbox) ---
-    // Submissions are emailed to the address in this endpoint. No backend/SMTP needed.
     const FORM_ENDPOINT = 'https://formsubmit.co/ajax/femomediaapply@gmail.com';
 
     const submitBtn    = document.getElementById('submitBtn');
@@ -666,17 +790,20 @@
     const resetForm    = document.getElementById('resetForm');
     const honeypot     = document.getElementById('fWebsite');
     const fields = { name: document.getElementById('fName'), handle: document.getElementById('fHandle'), email: document.getElementById('fEmail') };
-    const btnDefaultHTML = submitBtn.innerHTML;
+
+    const SUBMIT_ICON = '<svg class="w-5 h-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const SPINNER = '<svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>';
+    let isLoading = false;
+    function renderSubmit() { submitBtn.innerHTML = isLoading ? (SPINNER + ' ' + t('btn.sending')) : (t('btn.apply') + ' ' + SUBMIT_ICON); }
 
     function showError(msg) { formError.innerHTML = msg; formError.classList.remove('hidden'); }
     function clearError() { formError.classList.add('hidden'); }
     function setLoading(on) {
+      isLoading = on;
       submitBtn.disabled = on;
       submitBtn.classList.toggle('opacity-70', on);
       submitBtn.classList.toggle('cursor-not-allowed', on);
-      submitBtn.innerHTML = on
-        ? '<svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg> Sending…'
-        : btnDefaultHTML;
+      renderSubmit();
     }
 
     submitBtn.addEventListener('click', async () => {
@@ -685,10 +812,10 @@
       const handle = fields.handle.value.trim().replace(/^@+/, '');
       const email  = fields.email.value.trim();
 
-      if (!name)   return showError('Please enter your name.');
-      if (!handle) return showError('Please add your Instagram username.');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
-      if (honeypot && honeypot.value) { applyForm.classList.add('hidden'); applySuccess.classList.remove('hidden'); return; } // bot
+      if (!name)   return showError(t('err.name'));
+      if (!handle) return showError(t('err.handle'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError(t('err.email'));
+      if (honeypot && honeypot.value) { applyForm.classList.add('hidden'); applySuccess.classList.remove('hidden'); return; }
 
       setLoading(true);
       try {
@@ -713,7 +840,7 @@
         }
       } catch (err) {
         setLoading(false);
-        showError('We could not send your application right now. Please email us directly at <a href="mailto:femomediaapply@gmail.com" class="underline font-semibold text-accent-700">femomediaapply@gmail.com</a>.');
+        showError(t('err.send'));
       }
     });
 
@@ -725,6 +852,23 @@
       setLoading(false);
       clearError();
     });
+
+    // --- i18n (EN / ES) ---
+    const I18N = { en: {"nav.about": "About Us", "nav.advantage": "Our Advantage", "nav.services": "Services", "nav.apply": "Apply Now", "lang.label": "Language", "meta.title": "FEMO MEDIA — Elite Creator Management", "hero.eyebrow": "Elite creator management", "hero.h1": "Scale Your Influence.<br><span class=\"text-brand\">Keep Your Privacy.</span>", "hero.sub": "You don't need a big following to start. We work with creators at every stage — no matter your audience size — and grow your monetization through <span class=\"font-semibold text-navy\">data-driven marketing</span>, <span class=\"font-semibold text-navy\">precision geo-targeting</span>, and <span class=\"font-semibold text-navy\">full 24/7 account management</span>. Your real identity stays completely protected.", "hero.cta2": "See the FEMO advantage", "hero.stat1": "Avg. monthly revenue", "hero.stat2": "Account management", "hero.stat3": "Confidential", "hero.stat4": "Home-country blocking", "hero.conv": "Conversion rate", "hero.sat": "Market saturation", "hero.low": "Low <span class=\"text-accent\">●</span>", "btn.apply": "Apply for Management", "btn.sending": "Sending…", "adv.eyebrow": "The unfair advantage", "adv.h2": "High-tier markets.<br><span class=\"text-brand-400\">Zero competition.</span>", "adv.p1": "Most agencies drop you into the same saturated markets everyone else is fighting for — then blame the algorithm when the numbers stall. We don't.", "adv.p2": "FEMO targets specific <span class=\"text-white font-semibold\">high-purchasing-power economies</span>: premium markets with strong disposable income and low creator saturation. Less competition means higher conversion, stronger pay-per-view performance, and more revenue per fan.", "adv.p3": "You stop fighting the global feed — and start owning a market built to spend.", "adv.c1.label": "The global feed", "adv.c1.tag": "Saturated", "adv.c1.val": "Low <span class=\"text-lg font-semibold\">$ / fan</span>", "adv.c1.desc": "Everyone competing for the same audience.", "adv.c2.badge": "FEMO market", "adv.c2.label": "Targeted market", "adv.c2.tag": "Open", "adv.c2.val": "High <span class=\"text-lg font-semibold text-accent\">$ / fan</span>", "adv.c2.desc": "Fewer creators, higher spend, more room to grow.", "svc.eyebrow": "What we handle", "svc.h2": "Everything but the camera.", "svc.sub": "You create the content. We build the machine around it — traffic, sales, protection, and growth.", "svc1.title": "100% Privacy & Geo-Blocking", "svc1.desc": "Your home country is fully geo-blocked. Friends, family, and coworkers will never stumble across your content. Your real identity stays yours.", "svc2.title": "Viral Traffic Generation", "svc2.desc": "We run your TikTok and Instagram as growth engines — aggressive, targeted, and tuned to send the right audience straight to your page.", "svc3.title": "24/7 Account Management", "svc3.desc": "A trained team manages your inbox, fan relationships, and pay-per-view sales around the clock. You create — we handle the rest.", "svc4.title": "Proven Scaling Strategies", "svc4.desc": "A track record of scaling creators past $15,000+ MRR in a matter of weeks — with systems built to keep compounding long after.", "inc.eyebrow": "The opportunity", "inc.h2": "A few weeks from now, your income could look <span class=\"text-accent\">completely different.</span>", "inc.p": "Most opportunities take years to pay off. This isn't one of them. With the right market, aggressive traffic, and a team monetizing your page around the clock, creators on FEMO can go from just starting out to <span class=\"text-white font-semibold\">serious, life-changing income in a matter of weeks</span> — not months, not years. The ceiling is high, the ramp is fast, and the only real question is how soon you start.", "inc.stat1.sub": "Within reach on FEMO — and top earners make far more", "inc.stat2.num": "2–4<span class=\"text-2xl font-bold ml-1\">wks</span>", "inc.stat2.sub": "To build real, visible momentum", "inc.tl.title": "How fast it moves", "inc.t1.label": "Week 1", "inc.t1.title": "Launch", "inc.t1.desc": "Your profile, target market, and traffic engine go live.", "inc.t2.label": "Weeks 2–3", "inc.t2.title": "Momentum", "inc.t2.desc": "Targeted traffic ramps hard and the first sales roll in.", "inc.t3.label": "Week 4+", "inc.t3.title": "Scale", "inc.t3.desc": "Revenue compounds as we optimize every part of the funnel.", "inc.t4.label": "Month 2+", "inc.t4.title": "Life-changing", "inc.t4.desc": "Consistent, growing monthly income that rewrites your options.", "inc.cta": "Start now — apply for management", "inc.urgency": "Every week you wait is income left on the table.", "inc.disclaimer": "Earnings depend on your market, effort, and consistency — the figures above reflect what's achievable with FEMO, not a guarantee.", "about.split.header": "The partnership", "about.you.title": "You", "about.you.desc": "Create beautiful content — that's your only job.", "about.li1": "<span class=\"text-accent font-bold\">✓</span> Strategy &amp; scaling", "about.li2": "<span class=\"text-accent font-bold\">✓</span> Traffic generation", "about.li3": "<span class=\"text-accent font-bold\">✓</span> Chat &amp; PPV sales", "about.li4": "<span class=\"text-accent font-bold\">✓</span> Analytics &amp; privacy", "about.strip.left": "No hidden fees · No lock-in", "about.strip.right": "You keep 50%", "about.eyebrow": "How we partner", "about.h2": "A true 50/50 partnership.", "about.p1": "We believe management should be transparent, not extractive. FEMO runs on a straightforward <span class=\"font-semibold text-navy\">50/50 split</span> and carries all the heavy lifting — strategy, traffic, chat, sales, analytics, and protection — so you can focus entirely on creating beautiful content.", "about.p2": "No hidden fees. No lock-in games. No surprises. When you win, we win — and that's the only way we work.", "about.stat1": "Fair split", "about.stat2": "Target MRR", "about.stat3": "Confidential", "apply.eyebrow": "Applications open", "apply.h2": "Ready to scale?<br><span class=\"text-brand-400\">Join the top 1%.</span>", "apply.sub": "Tell us where to reach you. If it's a fit, we'll follow up privately within 48 hours — no pressure, no obligation.", "apply.confidential": "All applications are 100% confidential.", "form.name.label": "Full name", "form.name.ph": "Jane Doe", "form.handle.label": "Instagram username", "form.handle.ph": "yourusername", "form.email.label": "Email address", "form.email.ph": "you@email.com", "form.finePrint": "By applying you agree to be contacted about management. Confidential, always.", "success.title": "Application received.", "success.desc": "Thanks — we've got your details. If it's a fit, our team will reach out privately within 48 hours.", "success.again": "Submit another application", "footer.tagline": "Elite creator management — data-driven growth, full privacy, and a partnership that's actually fair.", "footer.copyright": "© 2026 FEMO MEDIA. All rights reserved.", "footer.confidential": "100% confidential", "err.name": "Please enter your name.", "err.handle": "Please add your Instagram username.", "err.email": "Please enter a valid email address.", "err.send": "We could not send your application right now. Please email us directly at <a href=\"mailto:femomediaapply@gmail.com\" class=\"underline font-semibold text-accent-700\">femomediaapply@gmail.com</a>.", "hiw.eyebrow": "How it works", "hiw.h2": "From raw footage to real income.", "hiw.sub": "A simple, repeatable system. You create; we handle every other moving part — from setup to sale.", "hiw.s1.title": "We build your persona", "hiw.s1.desc": "We set up dedicated Instagram, TikTok and more under a stage name — never your real one — built around a persona that lands in our target market: a high-spending economy with almost no competition.", "hiw.s2.title": "You send us raw footage", "hiw.s2.desc": "You film on your phone and send us the raw clips — you don't even need to talk to the camera. Two kinds: everyday content to go viral, and premium content to sell.", "hiw.s2.tag1": "Viral clips", "hiw.s2.tag2": "Content to sell", "hiw.s3.title": "We make it go viral", "hiw.s3.desc": "Our editors turn your raw footage into scroll-stopping, algorithm-friendly videos that push aggressive, targeted traffic straight to your page.", "hiw.s4.title": "We funnel & monetize — 24/7", "hiw.s4.desc": "Every post funnels viewers to your payment platform, where our trained team handles DMs, fan relationships and pay-per-view sales around the clock.", "hiw.ops.title": "And we run the entire operation around you.", "hiw.ops.1": "Home-country geo-blocking", "hiw.ops.2": "Growth strategy", "hiw.ops.3": "Analytics & optimization", "hiw.ops.4": "Scaling to $15K+/mo", "hiw.ops.5": "Full privacy & protection", "hiw.ops.tagline": "You just create. We handle the business."}, es: {"nav.about": "Nosotros", "nav.advantage": "Nuestra Ventaja", "nav.services": "Servicios", "nav.apply": "Postúlate", "lang.label": "Idioma", "meta.title": "FEMO MEDIA — Gestión de Creadoras de Élite", "hero.eyebrow": "Gestión de creadoras de élite", "hero.h1": "Escala Tu Influencia.<br><span class=\"text-brand\">Protege Tu Privacidad.</span>", "hero.sub": "No necesitas una gran audiencia para empezar. Trabajamos con creadoras en cualquier etapa — sin importar el tamaño de tu público — y hacemos crecer tu monetización con <span class=\"font-semibold text-navy\">marketing basado en datos</span>, <span class=\"font-semibold text-navy\">segmentación geográfica precisa</span> y <span class=\"font-semibold text-navy\">gestión de cuenta 24/7</span>. Tu identidad real permanece totalmente protegida.", "hero.cta2": "Descubre la ventaja FEMO", "hero.stat1": "Ingreso mensual promedio", "hero.stat2": "Gestión de cuenta", "hero.stat3": "Confidencial", "hero.stat4": "Bloqueo de tu país", "hero.conv": "Tasa de conversión", "hero.sat": "Saturación del mercado", "hero.low": "Baja <span class=\"text-accent\">●</span>", "btn.apply": "Postúlate para gestión", "btn.sending": "Enviando…", "adv.eyebrow": "La ventaja injusta", "adv.h2": "Mercados premium.<br><span class=\"text-brand-400\">Cero competencia.</span>", "adv.p1": "La mayoría de las agencias te lanzan a los mismos mercados saturados por los que todos pelean, y luego culpan al algoritmo cuando los números se estancan. Nosotros no.", "adv.p2": "FEMO se enfoca en <span class=\"text-white font-semibold\">economías de alto poder adquisitivo</span>: mercados premium con alto ingreso disponible y baja saturación de creadoras. Menos competencia significa mayor conversión, mejores ventas de pago por visualización (PPV) y más ingresos por fan.", "adv.p3": "Dejas de pelear contra el feed global y empiezas a dominar un mercado hecho para gastar.", "adv.c1.label": "El feed global", "adv.c1.tag": "Saturado", "adv.c1.val": "Bajo <span class=\"text-lg font-semibold\">$ / fan</span>", "adv.c1.desc": "Todos compiten por el mismo público.", "adv.c2.badge": "Mercado FEMO", "adv.c2.label": "Mercado segmentado", "adv.c2.tag": "Abierto", "adv.c2.val": "Alto <span class=\"text-lg font-semibold text-accent\">$ / fan</span>", "adv.c2.desc": "Menos creadoras, mayor gasto, más espacio para crecer.", "svc.eyebrow": "De qué nos encargamos", "svc.h2": "Todo menos la cámara.", "svc.sub": "Tú creas el contenido. Nosotros construimos la máquina a su alrededor: tráfico, ventas, protección y crecimiento.", "svc1.title": "100% Privacidad y Bloqueo Geográfico", "svc1.desc": "Tu país de origen queda totalmente bloqueado. Amigos, familia y compañeros de trabajo nunca se toparán con tu contenido. Tu identidad real sigue siendo tuya.", "svc2.title": "Generación de Tráfico Viral", "svc2.desc": "Gestionamos tu TikTok e Instagram como motores de crecimiento: agresivos, segmentados y afinados para enviar al público correcto directo a tu página.", "svc3.title": "Gestión de Cuenta 24/7", "svc3.desc": "Un equipo capacitado gestiona tu bandeja de entrada, la relación con tus fans y las ventas de pago por visualización las 24 horas. Tú creas; nosotros nos encargamos del resto.", "svc4.title": "Estrategias de Escalado Probadas", "svc4.desc": "Un historial escalando a creadoras más allá de $15,000+ de ingreso mensual recurrente en cuestión de semanas, con sistemas hechos para seguir creciendo mucho después.", "inc.eyebrow": "La oportunidad", "inc.h2": "En unas pocas semanas, tus ingresos podrían verse <span class=\"text-accent\">completamente diferentes.</span>", "inc.p": "La mayoría de las oportunidades tardan años en dar frutos. Esta no. Con el mercado correcto, tráfico agresivo y un equipo monetizando tu página a toda hora, las creadoras de FEMO pueden pasar de recién empezar a <span class=\"text-white font-semibold\">ingresos serios que cambian la vida en cuestión de semanas</span> — no meses ni años. El techo es alto, el arranque es rápido, y la única pregunta real es qué tan pronto empiezas.", "inc.stat1.sub": "A tu alcance en FEMO, y las que más ganan superan eso por mucho", "inc.stat2.num": "2–4<span class=\"text-2xl font-bold ml-1\">sem</span>", "inc.stat2.sub": "Para generar impulso real y visible", "inc.tl.title": "Qué tan rápido avanza", "inc.t1.label": "Semana 1", "inc.t1.title": "Lanzamiento", "inc.t1.desc": "Tu perfil, tu mercado objetivo y tu motor de tráfico se ponen en marcha.", "inc.t2.label": "Semanas 2–3", "inc.t2.title": "Impulso", "inc.t2.desc": "El tráfico segmentado se dispara y llegan las primeras ventas.", "inc.t3.label": "Semana 4+", "inc.t3.title": "Escalado", "inc.t3.desc": "Los ingresos se multiplican mientras optimizamos cada parte del embudo.", "inc.t4.label": "Mes 2+", "inc.t4.title": "Cambia la vida", "inc.t4.desc": "Ingresos mensuales constantes y crecientes que reescriben tus opciones.", "inc.cta": "Empieza ahora — postúlate para gestión", "inc.urgency": "Cada semana que esperas son ingresos que dejas sobre la mesa.", "inc.disclaimer": "Los ingresos dependen de tu mercado, esfuerzo y constancia; las cifras anteriores reflejan lo que es alcanzable con FEMO, no una garantía.", "about.split.header": "La sociedad", "about.you.title": "Tú", "about.you.desc": "Crea contenido increíble; ese es tu único trabajo.", "about.li1": "<span class=\"text-accent font-bold\">✓</span> Estrategia y escalado", "about.li2": "<span class=\"text-accent font-bold\">✓</span> Generación de tráfico", "about.li3": "<span class=\"text-accent font-bold\">✓</span> Chat y ventas PPV", "about.li4": "<span class=\"text-accent font-bold\">✓</span> Analítica y privacidad", "about.strip.left": "Sin costos ocultos · Sin permanencia", "about.strip.right": "Te quedas con el 50%", "about.eyebrow": "Cómo trabajamos juntos", "about.h2": "Una verdadera sociedad 50/50.", "about.p1": "Creemos que la gestión debe ser transparente, no abusiva. FEMO funciona con un sencillo <span class=\"font-semibold text-navy\">reparto 50/50</span> y se encarga de todo el trabajo pesado — estrategia, tráfico, chat, ventas, analítica y protección — para que te enfoques por completo en crear contenido increíble.", "about.p2": "Sin costos ocultos. Sin trucos de permanencia. Sin sorpresas. Cuando tú ganas, nosotros ganamos, y esa es la única forma en que trabajamos.", "about.stat1": "Reparto justo", "about.stat2": "Meta de ingreso mensual", "about.stat3": "Confidencial", "apply.eyebrow": "Postulaciones abiertas", "apply.h2": "¿Lista para escalar?<br><span class=\"text-brand-400\">Únete al top 1%.</span>", "apply.sub": "Dinos cómo contactarte. Si encajas, te responderemos en privado en un plazo de 48 horas, sin presión ni compromiso.", "apply.confidential": "Todas las postulaciones son 100% confidenciales.", "form.name.label": "Nombre completo", "form.name.ph": "María García", "form.handle.label": "Usuario de Instagram", "form.handle.ph": "tuusuario", "form.email.label": "Correo electrónico", "form.email.ph": "tu@correo.com", "form.finePrint": "Al postularte, aceptas ser contactada sobre la gestión. Confidencial, siempre.", "success.title": "Postulación recibida.", "success.desc": "¡Gracias! Tenemos tus datos. Si encajas, nuestro equipo te contactará en privado en un plazo de 48 horas.", "success.again": "Enviar otra postulación", "footer.tagline": "Gestión de creadoras de élite — crecimiento basado en datos, privacidad total y una sociedad realmente justa.", "footer.copyright": "© 2026 FEMO MEDIA. Todos los derechos reservados.", "footer.confidential": "100% confidencial", "err.name": "Por favor, ingresa tu nombre.", "err.handle": "Por favor, agrega tu usuario de Instagram.", "err.email": "Por favor, ingresa un correo electrónico válido.", "err.send": "No pudimos enviar tu postulación en este momento. Escríbenos directamente a <a href=\"mailto:femomediaapply@gmail.com\" class=\"underline font-semibold text-accent-700\">femomediaapply@gmail.com</a>.", "hiw.eyebrow": "Cómo funciona", "hiw.h2": "Del material en bruto a ingresos reales.", "hiw.sub": "Un sistema simple y repetible. Tú creas; nosotros nos encargamos de todo lo demás, desde la configuración hasta la venta.", "hiw.s1.title": "Construimos tu persona", "hiw.s1.desc": "Creamos cuentas dedicadas de Instagram, TikTok y más bajo un nombre artístico — nunca el tuyo real — en torno a una persona pensada para nuestro mercado objetivo: una economía de alto gasto y casi sin competencia.", "hiw.s2.title": "Nos envías material en bruto", "hiw.s2.desc": "Grabas con tu teléfono y nos envías el material en bruto — ni siquiera necesitas hablar a la cámara. Dos tipos: contenido cotidiano para volverse viral y contenido premium para vender.", "hiw.s2.tag1": "Clips virales", "hiw.s2.tag2": "Contenido para vender", "hiw.s3.title": "Lo hacemos viral", "hiw.s3.desc": "Nuestros editores convierten tu material en bruto en videos que enganchan y gustan al algoritmo, llevando tráfico agresivo y segmentado directo a tu página.", "hiw.s4.title": "Encauzamos y monetizamos — 24/7", "hiw.s4.desc": "Cada publicación dirige a los espectadores a tu plataforma de pago, donde nuestro equipo capacitado gestiona los mensajes, la relación con los fans y las ventas de pago por visualización las 24 horas.", "hiw.ops.title": "Y gestionamos toda la operación por ti.", "hiw.ops.1": "Bloqueo de tu país", "hiw.ops.2": "Estrategia de crecimiento", "hiw.ops.3": "Analítica y optimización", "hiw.ops.4": "Escalado a $15K+/mes", "hiw.ops.5": "Privacidad y protección total", "hiw.ops.tagline": "Tú solo creas. Nosotros manejamos el negocio."} };
+    let currentLang = 'en';
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key] != null) ? I18N[currentLang][key] : (I18N.en[key] || ''); }
+    function setLang(lang) {
+      if (!I18N[lang]) lang = 'en';
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      if (I18N[lang]['meta.title']) document.title = I18N[lang]['meta.title'];
+      document.querySelectorAll('[data-i18n]').forEach(function(el){ var k = el.getAttribute('data-i18n'); if (I18N[lang][k] != null) el.innerHTML = I18N[lang][k]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ var k = el.getAttribute('data-i18n-ph'); if (I18N[lang][k] != null) el.placeholder = I18N[lang][k]; });
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+      renderSubmit();
+    }
+    document.querySelectorAll('.lang-btn').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
+    setLang((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
   </script>
 </body>
 </html>
