@@ -86,6 +86,30 @@
 
     :focus-visible { outline: 3px solid #2E6FE0; outline-offset: 2px; border-radius: 4px; }
 
+    /* Animated hamburger → X */
+    .hamburger { position: relative; width: 22px; height: 16px; }
+    .hamburger span {
+      position: absolute; left: 0; height: 2px; width: 100%;
+      background: currentColor; border-radius: 2px;
+      transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .2s ease, top .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 7px; }
+    .hamburger span:nth-child(3) { top: 14px; }
+    .hamburger.open span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(.2); }
+    .hamburger.open span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
+    /* Mobile menu slide-down + fade */
+    #mobileMenu {
+      overflow: hidden; max-height: 0; opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: max-height .35s cubic-bezier(.2,.7,.2,1), opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s;
+    }
+    #mobileMenu.open {
+      max-height: 420px; opacity: 1; visibility: visible; transform: translateY(0);
+      transition: max-height .35s cubic-bezier(.2,.7,.2,1), opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
@@ -123,14 +147,15 @@
         <!-- Mobile toggle -->
         <button id="menuBtn" aria-label="Open menu" aria-expanded="false"
           class="md:hidden grid place-items-center h-10 w-10 rounded-lg text-navy hover:bg-navy/5 transition">
-          <svg id="iconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg id="iconClose" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span class="hamburger" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
         </button>
       </nav>
     </div>
 
     <!-- Mobile menu -->
-    <div id="mobileMenu" class="md:hidden hidden bg-white/95 backdrop-blur border-b border-navy/10 shadow-soft">
+    <div id="mobileMenu" class="md:hidden bg-white/95 backdrop-blur border-b border-navy/10 shadow-soft">
       <div class="px-5 py-4 flex flex-col gap-1 text-[15px] font-medium">
         <a href="#about"     class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition">About Us</a>
         <a href="#advantage" class="mob-link px-3 py-3 rounded-lg hover:bg-mist transition">Our Advantage</a>
@@ -160,11 +185,11 @@
         </h1>
 
         <p class="mt-6 text-lg text-navy/70 max-w-xl leading-relaxed">
-          We partner with elite creators to maximize monetization through
+          You don't need a big following to start. We work with creators at every stage — no matter your audience size — and grow your monetization through
           <span class="font-semibold text-navy">data-driven marketing</span>,
           <span class="font-semibold text-navy">precision geo-targeting</span>, and
-          <span class="font-semibold text-navy">full 24/7 account management</span> —
-          while keeping your real identity completely protected.
+          <span class="font-semibold text-navy">full 24/7 account management</span>.
+          Your real identity stays completely protected.
         </p>
 
         <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
@@ -329,6 +354,78 @@
           <p class="mt-2.5 text-[15px] text-navy/60 leading-relaxed">A track record of scaling creators past $15,000+ MRR in a matter of weeks — with systems built to keep compounding long after.</p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INCOME POTENTIAL ===================== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-brand-700 to-navy py-24 sm:py-28 text-white">
+    <div class="absolute inset-0 grid-texture opacity-20 pointer-events-none"></div>
+    <div class="absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-accent/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- header -->
+      <div class="reveal max-w-3xl mx-auto text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase text-accent">
+          <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> The opportunity
+        </span>
+        <h2 class="mt-6 text-4xl sm:text-5xl md:text-[3.3rem] font-extrabold tracking-tight leading-[1.05]">
+          A few weeks from now, your income could look <span class="text-accent">completely different.</span>
+        </h2>
+        <p class="mt-6 text-lg sm:text-xl text-white/75 leading-relaxed">
+          Most opportunities take years to pay off. This isn't one of them. With the right market, aggressive traffic, and a team monetizing your page around the clock, creators on FEMO can go from just starting out to <span class="text-white font-semibold">serious, life-changing income in a matter of weeks</span> — not months, not years. The ceiling is high, the ramp is fast, and the only real question is how soon you start.
+        </p>
+      </div>
+
+      <!-- big stats -->
+      <div class="reveal mt-14 grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+        <div class="rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur p-7 text-center hover:bg-white/[0.09] transition-colors">
+          <div class="text-5xl font-extrabold text-accent tracking-tight">$15K+</div>
+          <div class="text-sm text-white/60 mt-2">Within reach on FEMO — and top earners make far more</div>
+        </div>
+        <div class="rounded-3xl bg-white/[0.06] border border-white/10 backdrop-blur p-7 text-center hover:bg-white/[0.09] transition-colors">
+          <div class="text-5xl font-extrabold text-white tracking-tight">2&ndash;4<span class="text-2xl font-bold ml-1">wks</span></div>
+          <div class="text-sm text-white/60 mt-2">To build real, visible momentum</div>
+        </div>
+      </div>
+
+      <!-- speed timeline -->
+      <div class="reveal mt-16">
+        <h3 class="text-center text-sm font-semibold uppercase tracking-[0.16em] text-white/50">How fast it moves</h3>
+        <div class="mt-8 grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6">
+            <div class="text-accent text-xs font-bold uppercase tracking-wider">Week 1</div>
+            <div class="mt-2 text-lg font-bold text-white">Launch</div>
+            <p class="mt-1.5 text-sm text-white/60">Your profile, target market, and traffic engine go live.</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6">
+            <div class="text-accent text-xs font-bold uppercase tracking-wider">Weeks 2&ndash;3</div>
+            <div class="mt-2 text-lg font-bold text-white">Momentum</div>
+            <p class="mt-1.5 text-sm text-white/60">Targeted traffic ramps hard and the first sales roll in.</p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-6">
+            <div class="text-accent text-xs font-bold uppercase tracking-wider">Week 4+</div>
+            <div class="mt-2 text-lg font-bold text-white">Scale</div>
+            <p class="mt-1.5 text-sm text-white/60">Revenue compounds as we optimize every part of the funnel.</p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-accent/20 to-white/[0.04] border border-accent/30 p-6">
+            <div class="text-accent text-xs font-bold uppercase tracking-wider">Month 2+</div>
+            <div class="mt-2 text-lg font-bold text-white">Life-changing</div>
+            <p class="mt-1.5 text-sm text-white/60">Consistent, growing monthly income that rewrites your options.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal mt-14 text-center">
+        <a href="#apply"
+           class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent hover:bg-accent-700 text-white text-base font-semibold px-8 py-4 shadow-glow hover:shadow-none transition-all duration-200 hover:-translate-y-0.5">
+          Start now &mdash; apply for management
+          <svg class="w-5 h-5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="mt-4 text-sm text-white/55">Every week you wait is income left on the table.</p>
+        <p class="mt-6 text-xs text-white/35 max-w-xl mx-auto">Earnings depend on your market, effort, and consistency — the figures above reflect what's achievable with FEMO, not a guarantee.</p>
       </div>
     </div>
   </section>
@@ -534,15 +631,14 @@
     // --- Mobile menu ---
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    const iconOpen = document.getElementById('iconOpen');
-    const iconClose = document.getElementById('iconClose');
+    const hamburger = menuBtn.querySelector('.hamburger');
 
     function toggleMenu(open) {
-      const show = open ?? mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden', !show);
-      iconOpen.classList.toggle('hidden', show);
-      iconClose.classList.toggle('hidden', !show);
+      const show = open ?? !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', show);
+      hamburger.classList.toggle('open', show);
       menuBtn.setAttribute('aria-expanded', String(show));
+      menuBtn.setAttribute('aria-label', show ? 'Close menu' : 'Open menu');
     }
     menuBtn.addEventListener('click', () => toggleMenu());
     document.querySelectorAll('.mob-link').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
